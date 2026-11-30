@@ -2,6 +2,30 @@
 
 Status: draft, written 18 Nov 2026. Nothing here has been run yet.
 
+## Where this stands on 30 Nov 2026
+
+**Reviewed, and not yet corrected.** On 22 Nov 2026 seven independent critics read this shortlist and found
+published work it had missed on all six topics. Their reviews are in
+[reviews/2026-11-22/](reviews/2026-11-22/). The ranking and the briefs below are still the 18 Nov text, so
+read each brief next to its review.
+
+| Topic | Critic's verdict | Author's score | Critic's score |
+|---|---|---|---|
+| 01 Found credentials | Go with changes: narrow to decoy trips and disclosure | 3.92 | 2.65 |
+| 02 Allowlist relays | Go with changes: redesign before any runs | 3.87 | 3.18 |
+| 03 Unprompted egress | Go with changes: narrow to searches, fetches and package lookups | 3.79 | 2.98 |
+| 04 Agent wallets | Park | 3.69 | 2.84 |
+| 05 Detection coverage | Park | 3.59 | 2.57 |
+| 06 Threat model as input | Park | 3.55 | 2.46 |
+
+Each critic scored one topic alone and the six weren't calibrated against each other, so the right-hand
+column isn't a ranking. The 2.46 for topic 06 is computed here from that critic's scores. A judge's ruling on
+priorities hasn't been written yet.
+
+**A second pass is in [HEDGE-FUNDS.md](HEDGE-FUNDS.md).** It looks only at questions specific to hedge funds
+and LLM security, and it searched for prior work before writing anything up. Three candidates survived and
+eight ideas were dropped.
+
 This folder turns the inventory into a decision. It asks which questions one independent researcher could
 test part-time, on a small budget, where the literature is still thin and somebody with models or money is
 asking for the answer. Each topic has its own folder with a critical brief, a log of the prior work that was
@@ -124,3 +148,5 @@ These came out of checking each candidate against the repository's own data.
   of this review.
 - [REJECTED.md](REJECTED.md): seventeen candidates that were dropped, each with the work or the blocker that
   ruled it out.
+- [reviews/2026-11-22/](reviews/2026-11-22/): seven independent critiques of this shortlist.
+- [HEDGE-FUNDS.md](HEDGE-FUNDS.md): the second pass, on hedge funds and LLM security.

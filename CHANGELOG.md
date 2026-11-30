@@ -16,6 +16,10 @@ a coherent state of the data and tooling, not a separate artefact to download.
   18 Nov 2026. Each has a critical brief, a prior-work log that says how every source was checked, and a
   draft plan with kill criteria. Seventeen dropped candidates are listed with what ruled each one out. The
   review also flags four authored gaps that newer work has narrowed. Nothing in `docs/` changes.
+- **The shortlist was reviewed, and a second pass added.** Seven independent critiques are in
+  `research/reviews/2026-11-22/`. They found published work the shortlist had missed on all six topics, and
+  the briefs haven't been corrected yet. `research/HEDGE-FUNDS.md` holds a second pass on hedge funds and
+  LLM security: three candidates that survived a search for prior work, and eight ideas that didn't.
 - **The Strata redesign is live in `docs/`.** The left rail, type, surfaces and
   colour are restyled across all ten views; Demand is rebuilt as a glass slab over research-coverage bars with a per-need
   sheet; Papers is a single sortable, groupable table; every other view takes
