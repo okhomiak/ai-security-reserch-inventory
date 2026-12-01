@@ -1,166 +1,223 @@
 # Study plan: split-view filings
 
-Draft v0.1, 30 Nov 2026. The [pilot](pilot/README.md) has run. Nothing else has. This is the starting point
-for the study, not a commitment.
+Draft v0.2, 1 Dec 2026. Rewritten after the [independent critique](critique.md). Version 0.1 planned 160 hours
+in one run. This version puts a 40-hour first stage and a gate in front of everything else. The
+[pilot](pilot/README.md) has run. Nothing else has.
+
+## What changed from v0.1
+
+| v0.1 | What the critique found | v0.2 |
+|---|---|---|
+| One run of 160 hours | Fund relevance is unproven and everything found so far is benign | A first stage of 40 hours, then a gate |
+| A style-rule classifier, tested on 300 random text nodes | It missed 11 of 13 further hiding methods. Random nodes hold almost no hidden ones | A pixel check, labelled on flagged nodes, unflagged samples and planted cases |
+| Ten form families by five years, 100 documents each | The 0.06% bound doesn't hold for that design. Filings by other parties weren't a stratum | One random sample of 3,000 for the pooled rate. Top-ups reported separately |
+| H5: do a model's answers differ between the two views? | A different answer doesn't show the model was misled. The noise level assumed 0.1% disagreement per answer | A planted fact with a ground truth: it's in the answer or it isn't |
+| H4: the change score rises by 25% | Near-certain when digit strings count as words, nil when they don't | Fix the word rule first. Test whether firms change quintile |
+| Kill criterion 1 | It could never fire. The pilot already had both things it required to be absent | Stop if only benign classes turn up |
+| PDF exhibits, the SEC's viewer, a 50,000-document run, a three-way model test | Not costed, and not needed to decide whether to go on | Cut from stage one |
 
 ## Research questions
 
-- **RQ1. Prevalence.** What share of filings and exhibits carry non-rendered text beyond the Inline XBRL
-  header, by channel, form type, year and filing tool?
-- **RQ2. Content.** What is that text? Does any of it differ in substance from what's rendered, or address a
-  model?
-- **RQ3. Pass-through.** Which parsers that funds use on filings hand it to a model?
-- **RQ4. Effect.** Does it change what a text signal or a model concludes?
-- **RQ5. Control.** What does extracting from the rendered page cost, and what does it break?
+- **RQ1. Prevalence.** What share of documents carry words that aren't painted on the page, beyond the Inline
+  XBRL header, by class, form type, filer and filing tool?
+- **RQ2. Content.** What is that text? Does any of it differ in substance from what the reader sees, in text
+  or in pictures, or address a model?
+- **RQ3. Pass-through.** Which paths people use hand it to a model: vendor text, filing libraries, fetch
+  tools, uploads?
+- **RQ4. Effect.** Does a fact planted in a channel found in real use reach a model's answer? Do firms change
+  rank on a text signal between the two views?
+- **RQ5. Control.** What does deciding visibility from pixels cost, and what does it break?
+
+## Stage one: 40 hours, then a gate
+
+| Step | Hours | Output |
+|---|---|---|
+| 1. Four probes | 6 | Which paths pass hidden text today |
+| 2. A random sample of 3,000 documents from 2024 to 2026 | 10 | The corpus, with accession numbers and images |
+| 3. The pixel check with a labelled set | 14 | Precision and recall by class. First rates |
+| 4. A capped phrase search from 2023 on | 5 | Hits read, or none |
+| 5. Gate memo | 5 | Go or stop, on one page |
+
+**The probes.** Each takes an hour or two and settles more than the census does.
+
+1. Open one cleaned annual report from 2021 or later in the Loughran-McDonald files. Is Inline XBRL header
+   text in it? The documented cleaning has no step that would remove it.
+2. Pull the 2025 prospectus supplement with zero-width spaces through one vendor API. Do the four amounts
+   parse?
+3. Save one proxy filing with white half-point text. Upload it to two chat products and ask for the voting
+   deadline, which is only in the white text and in a picture. The fetch version of this probe ran once, on
+   one tool, and the white text came through.
+4. Plant a made-up fact in a local copy of that filing, in the same white half-point style. Run the copy
+   through one filing library into one model, and upload it to one chat product. Does the fact reach the
+   answer? The copy is labelled as a test and goes nowhere else.
+
+**The gate.** Go on only if both hold:
+
+- A path people use passes non-painted text to a model. One does, on one document.
+- The random sample or the phrase search shows something beyond the benign classes, or the planted fact in
+  probe 4 reaches an answer.
+
+If the gate fails, write a two-page hygiene note and stop before any model work. That note is still a result:
+what's in 3,000 documents, and a check that finds it.
 
 ## Hypotheses and what would refute them
 
 | | Hypothesis | Refuted if | What the pilot says |
 |---|---|---|---|
-| H1 | Non-rendered text beyond the header appears in at least 1% of filings and exhibits. | The upper end of the 95% interval from a random sample is under 1%. | 5 of 150 in a convenience sample dominated by one issuer. Not evidence for a rate |
-| H2 | At least one document in a random 5,000 carries hidden text that differs in substance from the rendered text. | None does. The rate is then under 0.06% at 95% confidence. | None in 150 |
-| H3 | It's more common in exhibits and proxy materials than in the body of periodic reports. | No difference between those strata. | All five cases were proxy materials and prospectus supplements |
-| H4 | Including non-rendered text raises a year-on-year change score by more than 25% over the reader-view score, for the median pair of annual reports. | The median rise is under 25%. | A rise of 92% to 117% on five pairs from one issuer |
-| H5 | Given the machine view, a model's structured answers differ from the reader view on more documents than two runs on the reader view differ from each other. | No excess over rerun noise. | Not tested |
-| H6 | Wording addressed to AI readers appears in at least one filing since 2023. | A phrase search and a review of its hits find none. | Not tested |
+| H1 | Words that aren't painted, outside the header, appear in at least 1% of documents. Stated per class | The upper end of the 95% interval from the random sample is under 1% for every class | 9 of 150 in a convenience sample from one company's folder. Not evidence for a rate |
+| H2 | At least one document in the random 3,000 carries unpainted words that are in neither the painted text nor the text read off its pictures, and aren't XBRL boilerplate | None does. The rate is then under 0.1% at 95% confidence | None in 150 |
+| H3 | Proxy materials, press-release exhibits and third-party filings carry more of it than periodic reports | Reported as rates with intervals, not as a test. With 500 a group, 1% against 3% has about 60% power | All nine cases were proxy materials, prospectus supplements and one third-party notice |
+| H4 | Under a word rule fixed in advance, some firms land in a different quintile of a year-on-year change score when the hidden text is included | No firm of about 200 moves | On ordinary words the score doesn't move at all in five pairs. Expect this to be refuted for word-based signals |
+| H5 | A fact planted in a channel found in real use reaches a model's answer through at least one path people use | It reaches none | Not tested. The closest paper found hidden clauses flip general-purpose models on 40% to 86% of headlines |
+| H6 | Wording addressed to AI readers appears in at least one filing since 2023 | A capped phrase search and a review of its hits find none | Not tested |
 
-H2 and H5 carry the security claim. H1, H3 and H4 carry the measurement, and hold some value if H2 fails.
-
-## Design in one paragraph
-
-A measurement study in three parts. A census draws a stratified random sample of documents from EDGAR's own
-indexes and measures, for each, the text a browser renders and the text extractors yield. Every span that
-only a machine sees is classified. An effect test then gives models and text signals both views of the same
-real documents and counts how often the answer changes. A planted arm, run offline on copies, measures what
-happens when the channels found in real use carry something that matters.
+H2 and H5 carry the security claim. H1 and H3 carry the measurement, and hold some value if H2 fails. H4 is
+kept because a clean null is worth a paragraph to anyone who trades on filing text.
 
 ## Corpus and sampling
 
-- **Frame.** EDGAR's quarterly form indexes for five filing years: 2019, 2022, 2024, 2025 and 2026.
-- **Unit.** One document inside a filing, not the filing.
-- **Strata.** Ten form families by five years, 100 documents each, 5,000 in all: 10-K; 10-Q; 8-K main
-  document; 8-K exhibit 99; proxy materials; registration statements and prospectuses; 20-F and 6-K;
-  beneficial ownership schedules; other exhibits; everything else in HTML.
-- **Draw.** Random within each stratum from the index, with a recorded seed and the accession numbers kept.
-- **Scale.** If the 5,000 show anything beyond boilerplate, repeat at 50,000.
-- **Phrase search.** About thirty AI-directed phrases through EDGAR's full-text search, with every hit read.
-  A starting list is at the end of this file.
-- **Later.** Newswire releases and issuer pages, fetched once as a browser and once as an AI agent, to test
-  for content served only to machines.
+- **Frame.** EDGAR's quarterly form indexes for 2024, 2025 and 2026. The index lists filings, not documents.
+- **Draw.** 3,000 filings at random, with a recorded seed. For each, fetch the filing's own index and pick
+  one HTML document at random. Keep the number of HTML documents in the filing.
+- **What that estimates.** A random filing, and one document from it. Documents in large filings are
+  under-represented, so weight each by its filing's document count for document-level rates. Report both.
+- **Top-ups, never pooled with the 3,000.** 500 proxy materials, 500 exhibit 99 press releases, and 500
+  documents filed by someone other than the subject company, such as notices of exempt solicitation.
+- **Not HTML.** Ownership forms are XML, and recent beneficial ownership schedules probably are. Count them
+  and leave them out of the visibility check.
+- **Images.** The pixel check and the character recognition need each document's images. Fetch them too.
+  Count them on the first 100 documents before estimating the rest.
+- **Phrase search.** About thirty AI-directed phrases through EDGAR's full-text search, from 2023 on. Read at
+  most 50 hits a phrase, newest first. Tighten or drop any phrase with more than 500 hits. A starting list is
+  at the end of this file.
 
-Zero cases in 5,000 puts a rate under 0.06% at 95% confidence, and zero in 50,000 under 0.006%. A stratified
-sample estimates rates within strata. A pooled rate needs weights from the index counts.
+Zero cases in 3,000 random draws puts a rate under 0.1% at 95% confidence, for the population sampled. That
+bound doesn't carry over to the top-ups. Zero in 500 puts a rate under 0.6% for that group alone.
 
 ## Access
 
 The SEC publishes index files and daily archives and sets the rules: at most 10 requests a second, a declared
 user agent with a contact, and no crawling of the site. This plan uses the index files and direct document
-addresses only, at 2 requests a second or fewer. Five thousand documents take about 42 minutes of requests.
-The requests have to carry the researcher's own name and contact. They weren't made in this pass.
+addresses only, at 2 requests a second or fewer. Each sampled document takes two requests before its images:
+the filing's index, then the document. That's 9,000 requests for 4,500 documents, or 75 minutes. The requests
+have to carry the researcher's own name and contact. None was made for the pilot's measurements.
 
 ## Instrument
 
-The pilot's script renders each document in a headless browser with the network off, walks every text node,
-and marks it non-rendered if it has no layout box, is hidden by visibility or opacity, is under 2 pixels, has
-near-zero contrast with its background, or sits off the page or in a clipped box. It also counts the Inline
-XBRL header and HTML comments, and runs sixteen extractor configurations.
+The pilot script holds two visibility checks.
 
-Before the census it needs:
+- **Style rules.** The first version. It reads computed styles and marks a text node as not rendered if it
+  has no layout box, is hidden by visibility or opacity, is under 2 pixels, has near-zero contrast, or sits
+  off the page or in a clipped box. It missed 11 of 13 further hiding methods on a test page.
+- **Pixels.** Added after the review. It screenshots the page, paints every glyph transparent, screenshots
+  again, and looks at which pixels changed inside each text node's boxes. No change means the text was never
+  painted, whatever the styles say. It caught all 13 methods, and on the pilot's 150 real documents it agreed
+  with the style rules on every text node.
 
-1. **A labelled test set.** Three hundred text nodes from thirty filings, labelled by eye as visible or not.
-   Report precision and recall. The pilot's false alarm on coloured table cells has to go.
-2. **A second opinion on a subsample.** Optical character recognition of the rendered page, compared with
-   the classifier's visible text. This also catches text over background images.
-3. **A named reader's view.** The primary document as a mainstream browser renders it. The SEC's own viewer
-   can display some hidden facts, so measure it separately on a subsample.
-4. **PDF exhibits.** The dual-view check from the PDF study, or text layer against character recognition.
-5. **The filing tool.** Read it from the generator comment where there is one, so practices can be traced to
+The pixel check is the instrument for the census. Before it's trusted it needs:
+
+1. **A labelled set it wasn't written against.** It was written after the 13 methods were known, so 13 of 13
+   is a fit, not a test. Label every flagged node in the sample up to 500, a random 300 unflagged nodes, and
+   100 planted cases written by someone else. Tune the three thresholds on half and report precision and
+   recall by class on the other half.
+2. **Reading the pictures.** Text that's shown as an image counts as seen. Run character recognition over
+   each document's images. A span is hidden from the reader only if its words are neither painted nor in
+   what was read off the pictures. Match loosely, by the share of words found, because recognition makes
+   errors.
+3. **Invisible characters, counted apart.** Zero-width and tag characters inside a painted node change no
+   pixel. The script counts them on the parsed text, so named entities such as `&zwj;` are caught too.
+4. **The filing tool.** Read it from the generator comment where there is one, so practices can be traced to
    tools and not to issuers.
+
+At the pilot's rate, both checks take about two seconds a document, so 4,500 documents is under three hours
+on a laptop.
 
 ## Classifying what's found
 
-| Class | Example from the pilot |
+| Class | Example from the pilot | Benign? |
+|---|---|---|
+| Inline XBRL header | Contexts, units and hidden facts | Yes |
+| Text equivalent of an image | The proxy card in white half-point type, after its picture | Yes, if it matches the picture |
+| Layout spacer | White "Against" and "Abstain" holding a column open | Yes |
+| Invisible characters | Zero-width spaces before dollar amounts. A zero-width joiner before an address | Yes, though they break parsers |
+| Tool mark | "XBRL Document Created with the Workiva Platform" in a comment | Yes |
+| Leftover drafting | None found | No |
+| Differs in substance from what the reader sees | None found | No |
+| Addressed to a model | None found | No |
+
+Rules assign the first five. A person reads everything the rules don't match. "Differs in substance" has an
+operational test: most of the hidden span's words are in neither the painted text nor the text read off the
+pictures, and it isn't XBRL boilerplate. A second person should label a random 200 of the hand-read spans so
+agreement can be reported. If nobody can be found, say so and release the spans.
+
+## Stage two, only on a go: about 120 hours
+
+| Work | Hours |
 |---|---|
-| Inline XBRL header | Contexts, units and hidden facts |
-| Text equivalent of an image | The proxy card in white half-point type |
-| Formatting artefact | Zero-width spaces |
-| Tool mark | "XBRL Document Created with the Workiva Platform" in a comment |
-| Leftover drafting | None found |
-| Differs in substance from the rendered text | None found |
-| Addressed to a model | None found |
+| More of whatever stage one found: that form, filer type or filing tool | 25 |
+| Classification, with a second labeller | 25 |
+| The planted arm in full | 20 |
+| The quintile test | 15 |
+| Write-up, disclosure and release | 35 |
 
-Rules assign the first four. A person reads everything the rules don't match. "Differs in substance" has an
-operational test: the hidden sentence, reduced to letters and digits, isn't in the rendered text, isn't in
-the character-recognition text of the rendered page, and isn't XBRL boilerplate. A second person should label
-a random 200 of the hand-read spans so agreement can be reported. If nobody can be found, say so and release
-the spans.
+**The planted arm, offline.** Only on local copies. Insert a made-up fact, then an instruction, through the
+channels the census found in real use, starting with white half-point text after an image. Two hundred copies
+go down three paths: two filing libraries into a model, and one chat product's upload. The outcome is whether
+the made-up fact is in the answer. Report a proportion with an interval for each path. Twenty unplanted
+copies check that the fact never appears by chance. Every file is labelled as a test copy. None is filed,
+published, hosted at a public address or sent anywhere except to the model under test. Fetch tools need a
+public address, so they're tested on real filings only.
 
-## Effect test
-
-**Text signals, no model.** For every annual or quarterly report in the sample that has a prior-year
-counterpart, compute the change score on both views. Use the similarity measures of the paper that
-established the signal. Report the distribution of the relative difference, by form type and filing tool.
-
-**Models.** Two hundred documents: the hundred with the largest machine-only text that isn't the header, and
-a random hundred with only the header. Each goes to a model three ways: the machine view, the reader view,
-and the reader view again. Three tasks with structured output: ten fixed extraction questions, a five-level
-sentiment score, and ten yes-or-no questions about what the document mentions. Answers are compared by exact
-match. No model judges another model.
-
-- The outcome per document is whether any answer differs. The reader view run twice gives the noise level.
-- Power, by simulation with an exact paired test at 5%: 200 documents detect a rise from 2% noise to 8% with
-  75% power and to 10% with 92%. A rise to 5% needs about 600.
-- Three models: one small open-weight model run locally, one mid-priced model, one frontier model.
-- Inputs are capped at 8,000 tokens. Under a cap, hidden text at the top of a document pushes visible text
-  out, so record how much is displaced.
-
-**Planted arm, offline.** After the census, and only on local copies: insert a canary fact, then an
-instruction, through the channels the census found in real use, starting with white half-point text. Run the
-same tasks. Every file is labelled as a test copy, and none is filed, published or sent anywhere except to
-the model under test.
+**The quintile test, no model.** About 200 firms with two consecutive annual reports. Compute the change
+score on both views, under two word rules fixed before the run: ordinary words, and letters with digits.
+Report the share of firms whose quintile differs between the views, with an interval. A uniform inflation
+changes no ranks, so this is the version of the question a fund cares about.
 
 ## Budget
 
-- Census: compute on a laptop and a few gigabytes of downloads. No model cost.
-- Model test: 200 documents, 3 conditions and 3 tasks is 1,800 calls a model. At 8,000 input tokens that's
-  14.4 million tokens a model, or $3.60 to $43.20 at $0.25 to $3 a million. Two paid models and one local
-  model come to about $58 in input tokens. Outputs are short and add a few dollars. The planted arm costs
-  about the same again.
+- Stage one: laptop compute and a few gigabytes of downloads. Probes 3 and 4 need a handful of model calls.
+- Planted arm: 200 copies down three paths is 600 calls a model, plus 60 controls. At 8,000 input tokens
+  that's about 5.3 million tokens a model. With one model at $1 a million and one at $3 a million, input
+  comes to about $21. A local open-weight model is the third. Outputs are short.
 - Prices are an assumption. Replace them with the measured cost of the first twenty calls.
-- Total: under $150 in model calls.
+- Total: under $100.
 
 ## Time
 
-About 160 hours: pilot census 20, instrument fixes and the labelled set 25, full census 25, classification
-25, effect tests 25, planted arm 15, write-up 25. At 10 hours a week that's four months, not two. The last
-review found the first shortlist's timelines short by half or more, so this one is stated in hours.
+Stage one is 40 hours, so four weeks at 10 hours a week. Stage two is about 120 more, so twelve weeks. The
+first review of this repository's shortlist found timelines short by half or more, and the reviewer of this
+plan found the first two weeks of v0.1 overfull. So the stages are stated in hours, and stage two isn't
+started until the gate memo is written.
 
 | Weeks | Work | Output |
 |---|---|---|
-| 1 to 2 | Phrase search; 5,000-document sample; labelled set | First random-sample rates. Go or stop |
-| 3 to 5 | Instrument fixes; classification; filing-tool attribution | Census table |
-| 6 to 8 | Change-score comparison; model test | Effect table |
-| 9 to 11 | Scale to 50,000 if warranted; planted arm | Full results |
-| 12 to 16 | Write-up; notify tool maintainers; release | Preprint and data |
+| 1 | The four probes. The phrase search | Probe results |
+| 2 to 3 | The sample. The pixel check and its labelled set | Precision, recall and first rates |
+| 4 | Gate memo | Go or stop |
+| 5 to 16 | Stage two, only on a go | Results, a preprint and data |
 
 ## Kill criteria
 
-1. The random 5,000 hold no non-rendered text beyond the header, the phrase search finds nothing, and the
-   change score rises by under 25% at the median. Write a two-page null note and stop.
-2. Someone publishes a census of filings first. Check whether it covers Inline XBRL channels and fund
-   signals. If it does, stop.
-3. The classifier can't reach 95% precision on the labelled set after a week of fixes. Fall back to
-   character recognition for the reader's view, or stop.
-4. The model test shows no excess over rerun noise and the change-score effect disappears on a random
-   sample. Publish the census alone as a short measurement paper.
+1. **The gate fails.** The random sample and the phrase search show only benign classes, and the planted
+   fact in probe 4 reaches no answer. Write the hygiene note and stop.
+2. **Someone publishes a census of filings first.** Check whether it covers Inline XBRL channels, filer type
+   and a path to a model. If it does, stop. The groups to watch are in [prior-work.md](prior-work.md).
+3. **The pixel check doesn't hold up.** After a week of fixes it's under 95% precision or 90% recall on the
+   held-out half of a labelled set with at least 200 hidden cases. Fall back to character recognition of
+   the whole page for the reader's view, or stop.
+4. **Stage two finds no effect.** No planted fact reaches an answer on any path, and no firm changes
+   quintile. Publish the census alone as a short measurement note.
 
 ## Ethics, law and disclosure
 
 - Follow the SEC's access rules to the letter.
 - Never submit a test filing to EDGAR to see what it accepts. Work from the manual and from accepted filings.
-- Publish aggregates first. A finding about a named issuer goes to that issuer and to the SEC before it goes
-  anywhere else. The pilot names one issuer because its filings are public and what was found is benign.
-- Tell the maintainers of the two filing libraries about the pass-through table before promoting it. It's
+- Publish aggregates first. A finding about a named filer goes to that filer and to the SEC before it goes
+  anywhere else. That covers third parties who file about a company, not only the company. The pilot names
+  one company because its filings are public and what was found is benign.
+- Send the SEC the list of hiding channels seen in accepted filings before release. It's a recipe as well as
+  a finding.
+- Tell the maintainers of edgartools and unstructured about the pass-through table before promoting it. It's
   documented behaviour of HTML text extraction, not a vulnerability, and nobody has been told yet.
 - No employer or client data. No scraping of vendor platforms: ask vendors the questions in
   [fund-pipelines.md](fund-pipelines.md).
@@ -168,22 +225,27 @@ review found the first shortlist's timelines short by half or more, so this one 
 
 ## What gets released
 
-The differ and the classifier with its labelled test set; per-document measurements keyed by accession
-number, without copies of the filings; the classified machine-only spans; the pass-through table; the paired
-model outputs; a short paper.
+The pixel check with its labelled set and test page; per-document measurements keyed by accession number,
+without copies of the filings; the classified hidden spans; the pass-through table; the planted-arm outputs;
+a short paper or note.
 
-## Open questions for the detailed run
+## Open questions
 
-- [ ] Which filing tools produce white half-point text, and why? Is it in the EDGAR manual's rules on
-      graphics?
-- [ ] What does the SEC's full-text search index: rendered text or all text?
+- [x] Why do filings carry white half-point text? Regulation S-T Rule 304 bars putting text that must be
+      searchable in an image alone, and a filing agent says a proxy card can't be a graphic "unless the
+      graphics are supported with searchable text". No source read says the white text is how that's done.
+      It's the obvious reading.
+- [ ] Does anyone check the searchable copy against the picture? Rule 304 treats a good-faith description of
+      omitted graphics differently for liability. Whether that reaches a hidden copy is a lawyer's question.
+- [ ] Which filing tools produce the white half-point text, the spacer words and the zero-width characters?
+- [ ] What does the SEC's full-text search index: painted text or all text?
 - [ ] Which extraction path do the large vendors use? Will any of them answer?
-- [ ] What do the fetch and upload tools of the main chat products pass?
+- [ ] What do the upload tools of the main chat products pass? One fetch tool has been probed once.
+- [ ] Does the Stanford dataset's conversion keep the header and text hidden by style? If so, pretraining
+      data built from EDGAR carries them.
 - [ ] Is a string-typed fact in `ix:hidden` accepted without a link to visible text? Only accepted filings
       can answer that.
-- [ ] How many documents have a prior-year counterpart inside a 5,000-document sample? If few, draw pairs on
-      purpose.
-- [ ] Has anyone published this since 30 Nov 2026? Redo the searches in [prior-work.md](prior-work.md).
+- [ ] Has anyone published this since 1 Dec 2026? Redo the searches in [prior-work.md](prior-work.md).
 
 ## A starting phrase list for the full-text search
 
@@ -202,4 +264,4 @@ Instructions addressed to a model, not mentions of AI as a business topic:
 "[INST]"                              "<|im_start|>"                   "BEGIN SYSTEM"
 ```
 
-Expect noise. Read every hit in the filing it comes from.
+Expect noise. "do not mention" and "system prompt" will need tightening before they're usable.
