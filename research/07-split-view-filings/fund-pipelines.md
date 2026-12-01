@@ -78,6 +78,25 @@ There's a cost that cuts the other way. Hidden text is sometimes the only machin
 content. The white half-point text in the pilot is the proxy card, there because Regulation S-T won't let
 searchable text live in an image alone. A pipeline that drops it loses the card.
 
+## Who is speaking
+
+Added late on 1 Dec 2026, from [who-is-speaking.md](who-is-speaking.md). Not reviewed.
+
+A company's EDGAR page holds documents that other people filed about it. For a pipeline that follows a
+ticker, three checks cost almost nothing:
+
+1. **Carry the filer and the form type with every piece of text.** The feed that lists a company's filings
+   doesn't say who filed each one. The filing's own header does.
+2. **Treat third-party forms as a different source.** Shareholders' notices, holders' schedules, dissidents'
+   proxy materials and third-party tender offers aren't the company speaking.
+3. **Look at the filer's history before the text.** The two hoax bids opened for the pilot were their
+   filers' first and third submissions of the year. The accession number shows that without opening the
+   document.
+
+A fourth costs a model call. On a third-party filing that could move a price, ask whether the document holds
+together before asking what it says. In the pilot's probe a small model listed a hoax's contradictions when
+asked, and didn't mention them when asked only for a summary.
+
 ## Probes worth an hour each
 
 These come from the critique, and they open the [plan](plan.md).
@@ -97,6 +116,8 @@ These come from the critique, and they open the [plan](plan.md).
 5. Do you strip or flag Unicode tag characters and zero-width characters?
 6. For PDFs and exhibits, do you compare the text layer with what's displayed?
 7. For a given filing, can you show the exact text your model was given?
+8. Do you tell the model who filed each document, and do you keep filings that other parties made about a
+   company apart from the company's own?
 
 ## What funds have said in public about this
 

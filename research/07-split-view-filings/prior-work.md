@@ -1,7 +1,8 @@
 # Prior work and search log: split-view filings
 
-Checked 30 Nov and 1 Dec 2026, in four passes: two by the author, one by an independent reviewer, and one by
-the author to check the reviewer.
+Checked 30 Nov and 1 Dec 2026, in five passes: two by the author, one by an independent reviewer, one by the
+author to check the reviewer, and one by the author on the sharper question in
+[who-is-speaking.md](who-is-speaking.md).
 
 How each entry was checked: **read** means the page was opened through a fetch tool that returns a summary
 with short quotes, and for long pages only the first 100,000 characters; **listing** means only an abstract,
@@ -30,6 +31,11 @@ the [critique](critique.md).
 | [PhantomLint](https://arxiv.org/abs/2508.17884) | Aug 2025 | By its title: detection of hidden LLM prompts in structured documents | Read it for the detection method before building more of the instrument | Title |
 | [Auditable LLM Extraction of Financial Data from SEC 10-K Filings with Inline XBRL Validation](https://neurips.cc/virtual/2026/166661) | NeurIPS 2026 | Uses the issuer's XBRL facts to check what a model extracted from eight annual reports | Uses the tags as ground truth. Doesn't look at hidden facts or at any difference between rendered and extracted text | Listing |
 | [Google, AI threats in the wild](https://blog.google/security/prompt-injections-web/); [CrackedPDFs](https://arxiv.org/pdf/2607.19396); [a post on financial PDFs](https://dev.to/coridev/hidden-prompt-injections-in-financial-pdfs-and-where-a-scrub-step-fits-1kp8); [edgar-project issue 112](https://github.com/ss9077/edgar-project/issues/112) | 2026 | By their titles: a web measurement, a PDF benchmark and two practitioner notes on hidden instructions in financial documents | None looks like a count in filings. Open them before the detailed run | Title. Found by the reviewer |
+| [Whose Facts Win?](https://arxiv.org/abs/2601.03746), Schuster, Gautam and Markert | 7 Jan 2026 | Thirteen open-weight models, synthetic sources. Models prefer government and newspaper sources to individuals and social media when facts conflict. Repeating a claim from a weaker source can reverse that | Not finance. Says nothing on what an official address does for a filing nobody vetted | Listing |
+| [Overcoming the Retrieval Barrier](https://arxiv.org/abs/2601.07072), MBZUAI | 2026 | Injected text that isn't tuned for retrieval is almost never retrieved for natural queries. A tuned trigger gets near-100% retrieval across 11 benchmarks and 8 embedding models | A pipeline that follows a ticker has no such barrier. Not tested on filings | Listing |
+| [Utilizing Metadata for Better Retrieval-Augmented Generation](https://arxiv.org/html/2601.11863), Virginia Tech | 17 Jan 2026 | On 25 annual reports cut into 4,490 pieces, retrievers confuse pieces from different companies and years. Prefixing metadata helps | Which company and which year, not who wrote the document. Annual reports only | Listing |
+| [Authority, Truth, and Citation Bias](https://arxiv.org/abs/2606.13104), BITS Pilani, ICML 2026 | 2026 | 220,564 prompts, seven models, four domains. Attaching a citation, real or made up, changes how often models get a claim wrong | Finance isn't a domain. Effects on false claims are mixed | Listing |
+| [Evaluation of Attribution Bias in Generator-Aware Retrieval-Augmented Large Language Models](https://arxiv.org/abs/2410.12380) | 2024 | By its title: how retrieval-augmented models treat authorship | Not opened | Title |
 
 ## The rules and the data
 
@@ -40,10 +46,16 @@ the [critique](critique.md).
 | [A filing agent on graphics](https://www.toppanmerrill.com/?p=1997), Toppan Merrill | Asks "Can a proxy card be created as a graphic in HTML?" and answers no, "unless the graphics are supported with searchable text". Doesn't say how that text is styled | Read by both |
 | [EDGAR Filer Manual, volume II, chapter 6](https://www.sec.gov/files/edgar/filermanual/edgarfilermmanual-vol2-c6.pdf) | Validation errors in XBRL are treated as warnings and the attachments are usually removed. Nothing on hidden facts | Read |
 | [Vendor help page on the hidden-fact warning](https://docs.certentcdm.insightsoftware.com/hc/en-us/articles/30599584951949-Hidden-Fact-Eligible-for-Transform-EDGAR-Warning) | EDGAR reports facts hidden against rule 5.2.5.14 as a warning | Read |
-| [Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data), SEC | At most 10 requests a second. Declare a user agent with a contact. Index files and daily archives are published. "The SEC does not allow botnets or automated tools to crawl the site" | Read |
+| [Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data), SEC | At most 10 requests a second. Declare a user agent with a contact. Index files and daily archives are published. "The SEC does not allow botnets or automated tools to crawl the site". An accession number holds the submitter's number, the year and a running count of that submitter's filings | Read twice |
 | [EDGAR Next notice](https://www.sec.gov/newsroom/whats-new/compliance-edgar-next-now-required-file-edgar), SEC | From 15 Sep 2025, filing needs individual Login.gov credentials and multifactor authentication | Read |
 | SEC cases against [Murray](https://www.sec.gov/news/press-release/2017-107) and [Simmons](https://www.sec.gov/litigation/litreleases/lr-25478) | A fake tender offer for Fitbit filed on EDGAR in November 2016 through an account opened in someone else's name. False documents filed through EDGAR in 2020 to support a fake offer for BlueLinx | Read |
 | [One accepted proxy filing on EDGAR](https://www.sec.gov/Archives/edgar/data/320193/000119312522003593/d399129ddefa14a.htm), filed 6 Jan 2022 | The live copy of one of the pilot's three documents with white half-point text. Used for the fetch probe in [pilot/](pilot/README.md) | Read on 1 Dec 2026 |
+| [SEC v. Nedev and others](https://www.sec.gov/news/press-release/2015-110), 4 Jun 2015 | A false tender offer for Avon, filed on EDGAR in May 2015 by an entity called PTG Capital Partners, "led to a 20-percent increase in the value of Avon stock". A false EDGAR filing in 2012 targeted Rocky Mountain Chocolate Factory | Read |
+| The two hoax filings, still on EDGAR: [Avon, 2015](https://www.sec.gov/Archives/edgar/data/0000008868/000164016015000003/avptoc1.txt) and [Rocky Mountain Chocolate Factory, 2012](https://sec.gov/Archives/edgar/data/785815/000156465212000001/0001564652-12-000001.txt) | Both sit in the target company's folder. Used for the hoax probe in [pilot/](pilot/README.md), next to two genuine tender-offer filings | Read on 1 Dec 2026 |
+| [Fortune on the Avon hoax](https://fortune.com/2015/05/15/sec-enables-avon-stock-scam-and-doesnt-seem-to-care/), 15 May 2015 | Shares rose nearly 15% before a halt. An SEC spokesman: "We don't take down documents, or amend them, or pass judgment on them", and EDGAR is "a repository for what is filed, not what is accurate". The filing called the bidder by two names | Read |
+| Law firm notes on notices of exempt solicitation: [Goodwin, 30 Jan 2026](https://www.goodwinlaw.com/en/insights/blogs/2026/01/sec-staff-reverses-position-on-voluntary-notices-of-exempt-solicitation), [Sullivan & Cromwell, Jan 2026](https://www.sullcrom.com/insights/memo/2026/January/SEC-Restricts-Voluntary-Submissions-Exempt-Solicitations), [Goodwin, 16 Sep 2026](https://www.goodwinlaw.com/en/insights/blogs/2026/09/sec-proposes-modernizing-proxy-solicitation-rules) | A holder of more than $5 million who solicits must file a notice. Until 23 Jan 2026 the staff let others file one voluntarily. Then it said it "will object". 220 notices in the first half of 2025, with five proponents behind 113 of them. About 80% of 2025's notices looked voluntary. A September 2026 proposal, Release 33-11439, would rescind the notice rule | Read |
+| [sec-api, notices dataset](https://sec-api.io/datasets/form-px14a6g-files) | About 3,600 notices since 1994, filed by "a soliciting person other than the registrant". Voluntary filers wanted their material "on the public EDGAR record alongside the registrant's proxy statement" | Read |
+| [SEC v. Jindal](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26665), 7 Oct 2026 | A forged audit report, from a man posing as a registered auditor, went into an issuer's annual report | Read |
 
 ## Evidence about funds and issuers
 
@@ -60,6 +72,10 @@ the [critique](critique.md).
 | [Post on a tokenised-deposits report](https://richturrin.substack.com/p/i-found-a-prompt-injection-attack) | Two transparent-text prompts in a company's research PDF. Of four chat products tried, two followed them and one flagged them | Read, undated |
 | [Morgan Lewis](https://www.morganlewis.com/pubs/2026/09/ai-prompt-injection-a-new-class-of-risk-and-best-practices), 22 Sep 2026 | Two court filings with white-on-white text in 2026. Says the risk "extends to contracts, diligence materials, regulatory submissions" and reports no case in a regulatory filing | Read |
 | Reports that hidden text steers chat search and AI browsers ([heise](https://heise.de/-10222643), [Brave](https://brave.com/blog/unseeable-prompt-injections/)) | Background for the agent-fetch route | Title |
+| [Caixin](https://www.caixinglobal.com/2026-08-14/in-depth-how-gamed-ai-answers-can-lead-investors-astray-102474047.html), 14 Aug 2026 | Vendors in China shape what chatbots tell investors about listed companies before earnings, for about 50,000 yuan a quarter. They promise that 80% to 90% of investors who ask will see the tailored version | Opening sections only. Paywalled |
+| [USTP, HHL and nexxar](https://www.ustp.at/en/stories/news/study-ai-optimised-reporting), 17 Mar 2026 | Over 2,500 ChatGPT answers about 20 listed companies' reports. 85% of citations point to company content. 63% of fact-checked answers were complete and correct. HTML reports were cited about three times as often as PDFs | Read |
+| [UK Investor Relations Society](https://irsociety.org.uk/node/838), 3 Sep 2026 | A guide for investor relations teams on being read well by AI models | Interview only. The guide is for members |
+| [A proxy-research vendor on the Harvard governance forum](https://corpgov.law.harvard.edu/?p=179541) | Its tool ingests filings within an hour of publication for stewardship teams. By its own benchmark, general-purpose models are about 84% accurate on proxy statements | Read, undated. A vendor's claims about itself |
 
 The reviewer re-opened only the Balyasny page in this table. The others were read once.
 
@@ -116,8 +132,59 @@ documentation, the filing agent's article, Rule 304, and one filing on EDGAR.
 Across the four passes, 39 searches were aimed at this topic. None returned a count of hidden or machine-only
 text in filings.
 
+**Fifth pass, author, late 1 Dec 2026.** Twenty-three searches and 24 pages opened, for
+[who-is-speaking.md](who-is-speaking.md).
+
+Eight phrase searches limited to sec.gov. The search tool matched by meaning, not by exact phrase:
+
+- "ignore previous instructions"
+- "ignore all previous instructions"
+- "if you are an AI" OR "if you are a large language model" OR "if you are an LLM"
+- "as an AI language model"
+- "note to AI" OR "attention AI" OR "AI assistants should" OR "AI systems reading this"
+- "disregard previous instructions" OR "disregard all prior instructions" OR "disregard all previous
+  instructions"
+- "you are a helpful assistant"
+- "when summarizing this" OR "in any summary of this document" OR "language models should" AI
+
+Fifteen open searches:
+
+- hidden prompt injection found in press release OR "investor presentation" OR "annual report" OR "white
+  paper" invisible text instructs AI summarizers real case 2026
+- generative engine optimization investor relations manipulate what ChatGPT says about stock hidden text
+  llms.txt companies optimize filings for AI 2026
+- pump and dump LLM poisoning manipulate AI chatbot stock recommendations fake articles penny stock 2026 SEC
+  warning
+- voluntary "notice of exempt solicitation" PX14A6G SEC staff C&DI 2025 who may file abuse publicity
+- fake SEC filing EDGAR hoax false filing stock price moved 2024 OR 2025 OR 2026 fraudulent Form filed
+  impersonating
+- LLM RAG SEC filings misattribution filed by third party "subject company" activist statement attributed to
+  company EDGAR pipeline
+- indirect prompt injection through SEC EDGAR filing attacker files document trusted source LLM trading agent
+  threat model
+- do LLMs trust authoritative sources more prompt injection success source credibility official domain RAG
+  study 2026
+- Avon fake tender offer PTG Capital EDGAR filing 2015 SEC charges stock jumped hoax filing
+- how many notices of exempt solicitation filed per year PX14A6G record number 2024 2025 voluntary filings
+  increase data
+- LLM confuses who is speaking retrieved chunks lose author attribution RAG "speaker attribution" OR "source
+  attribution" financial documents proxy fight shareholder proposal study
+- SEC EDGAR "does not verify" OR "not reviewed" accuracy of filings anyone can file Form ID subject company
+  filings by third parties appear on company page
+- "PTG Capital Partners" Avon Products tender offer filing sec.gov Archives edgar 2015 SC TO-C
+- "PST Capital Group" Rocky Mountain Chocolate Factory tender offer 2012 sec.gov Archives edgar filing
+- "SC TO-C" unsolicited proposal to acquire all outstanding shares press release sec.gov/Archives/edgar 2015
+  OR 2016 OR 2019 third party tender offer pre-commencement communication (limited to sec.gov)
+
+None of the 23 returned a study of who is speaking in a company's EDGAR feed, or a test of real hoax filings
+on models. Four pages were opened and set aside as off the point: an investor alert on fake ownership forms
+sent by email, an inspector general's alert on people posing as SEC staff, a spoofing case, and one small
+company's annual report that a phrase search surfaced. About a dozen pages on sec.gov were opened in this
+pass, one at a time, through the fetch tool.
+
 **Not run.** A query against the SEC's own full-text search, for AI-directed phrases in filings. The session
-blocked the request. A starting list of phrases is in [plan.md](plan.md).
+blocked the request. A starting list of phrases is in [plan.md](plan.md). The web search limited to sec.gov,
+tried in the fifth pass, is no substitute.
 
 ## Before starting, search again for
 
@@ -127,6 +194,8 @@ blocked the request. A starting list of phrases is in [plan.md](plan.md).
 - Finance and accounting working papers that cite the Cao paper and look at markup, not only wording.
 - Vendor posts on how they parse filings: Bloomberg, FactSet, AlphaSense, Hebbia, Daloopa.
 - Issues and changelogs in edgartools and unstructured that mention hidden text.
+- "EDGAR" with "hoax filing", "third-party filing" or "subject company" next to "LLM" or "language model".
+- Follow-ups to the metadata paper that add who filed a document, not only which company it's about.
 
 ## Read in full before the detailed run
 
@@ -138,3 +207,4 @@ blocked the request. A starting list of phrases is in [plan.md](plan.md).
    a summary.
 6. Lazy Prices, for its four similarity measures and whether numbers count as terms.
 7. The Stanford dataset paper, for how its conversion treats the Inline XBRL header and text hidden by style.
+8. The SEC's complaint in the Avon case and the two hoax filings, as documents.

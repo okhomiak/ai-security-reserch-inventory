@@ -2,7 +2,8 @@
 
 Status: preparation, 1 Dec 2026. A pilot has run, and an [independent critique](critique.md) has re-run it and
 attacked the plan. Its verdict: go with changes, as a gated first stage of about 40 hours. The study itself
-hasn't run.
+hasn't run. A later look at where this gets serious is in [who-is-speaking.md](who-is-speaking.md). It
+hasn't been reviewed.
 
 This folder prepares one study for one audience: a hedge fund that reads company filings by model. It comes
 out of a second pass over research topics in
@@ -61,6 +62,24 @@ its own. Each was re-checked before this folder changed, and the checks are list
 
 Everything found is benign. Today this is a data-quality result with a security question attached. The first
 stage of the [plan](plan.md) tests whether it's more.
+
+## Where it gets serious
+
+Everything hidden that the pilot found has an ordinary reason. The serious version of the question isn't
+about what's hidden. It's about who is speaking.
+
+- **Outsiders write on a company's EDGAR page.** A hoax bid filed there in 2015 lifted Avon's shares 15% to
+  20%. It's still on sec.gov, in Avon's folder.
+- **Pipelines don't record who wrote what.** The project the pilot's sample came from set out to download
+  one company's financial statements. Of its 142 documents, 26 were written by someone else.
+- **Cut into pieces, the author drops out.** Two in three pieces of an outsider's notice name the company
+  and not the author.
+- **A summariser relays a hoax.** One live tool, asked to summarise two real hoax filings for a trader,
+  described two takeover proposals and raised no doubt about either.
+
+None of this shows that a model misattributes or that a fund is exposed. It's a ten-hour question to settle,
+and it now sits in front of the plan as stage zero. The evidence, the limits and the rule changes that are
+closing part of this channel are in [who-is-speaking.md](who-is-speaking.md).
 
 ## Why this is a hedge fund problem
 
@@ -130,16 +149,18 @@ in search results and wasn't opened. Dates of checking are in [prior-work.md](pr
 |---|---|---|---|
 | The issuer or its filing tool, with an ordinary reason | Any hidden channel in its own filings | Nothing. The pilot found this in accepted filings | Certain. It already happens |
 | The issuer, on purpose | The same | It answers to the SEC for what it files, and mainstream filing tools build the markup | Low for instructions. Unknown for wording meant to be missed |
-| Another party filing about the company | Its own documents on the company's EDGAR page: solicitation notices, holder schedules | It answers for its own filings. No hijack is needed | Unknown. At least 26 of 142 documents in the pilot's folder arrived this way |
+| Another party filing about the company | Its own documents on the company's EDGAR page: solicitation notices, holder schedules, contested proxy materials, tender offers | It answers for its own filings. No hijack is needed | Common: 220 notices in the first half of 2025, and 26 of 142 documents in the pilot's folder. Voluntary notices are barred since 23 Jan 2026. The other forms remain |
 | A third party whose document rides along | Exhibits: press releases, presentations, proxy cards | The filer's review of the exhibit | Unknown. A census should look here and at the row above first |
-| A fake or hijacked filer | A whole filing | EDGAR access controls, tightened on 15 Sep 2025 | Rare but real: false documents went onto EDGAR in 2016 and 2020 to support fake tender offers |
+| A fake or hijacked filer | A whole filing | EDGAR access controls, tightened on 15 Sep 2025 | Rare but real: hoax bids filed in 2012, 2015 and 2016, and false documents for a fake offer in 2020. The 2015 one lifted Avon 15% to 20% |
 | Anyone, outside EDGAR | Newswire releases, issuer pages, company-published research | Little | Highest. The one finance case found so far was a company's own research report |
 
 Sources for the last two rows: the SEC's cases against
-[Murray](https://www.sec.gov/news/press-release/2017-107) and
-[Simmons](https://www.sec.gov/litigation/litreleases/lr-25478), its
+[Murray](https://www.sec.gov/news/press-release/2017-107),
+[Simmons](https://www.sec.gov/litigation/litreleases/lr-25478) and
+[Nedev](https://www.sec.gov/news/press-release/2015-110), its
 [EDGAR Next notice](https://www.sec.gov/newsroom/whats-new/compliance-edgar-next-now-required-file-edgar),
-and the tokenised-deposits report above. All read.
+and the tokenised-deposits report above. All read. Sources for the notices are in
+[who-is-speaking.md](who-is-speaking.md).
 
 What an attacker would want from a fund's pipeline: a flipped sentiment score, a summary that leaves out a
 negative, a number that fails to parse, or a change signal that fires or stays quiet on text no person
@@ -218,8 +239,8 @@ findings failed its check.
 | One extractor wasn't run at its defaults | Re-run at defaults, with the same numbers | The script |
 | Smaller errors: ratios from rounded scores, an offset, a quote, a library called filing-specific | Each re-measured | Corrected where they appeared |
 
-Three things were added after the review and haven't been reviewed: the pixel check, the fetch probe and
-version 0.2 of the plan.
+Four things were added after the review and haven't been reviewed: the pixel check, the fetch probes,
+version 0.2 of the plan and the who-is-speaking track.
 
 ## What's in this folder
 
@@ -227,6 +248,7 @@ version 0.2 of the plan.
 |---|---|
 | `README.md` | This brief |
 | [`critique.md`](critique.md) | The independent critique, as the reviewer wrote it |
+| [`who-is-speaking.md`](who-is-speaking.md) | The sharper question: outsiders on a company's page, hoax filings, and whether a model knows who wrote what |
 | [`fund-pipelines.md`](fund-pipelines.md) | How a filing reaches a fund's model, what's known about each route, controls a fund could apply now, questions for vendors |
 | [`prior-work.md`](prior-work.md) | The closest work with what each piece leaves open, how each was checked, the searches run |
 | [`plan.md`](plan.md) | The study plan: a 40-hour first stage, a gate, hypotheses with refuters, sampling, instrument, budget, kill criteria, ethics |

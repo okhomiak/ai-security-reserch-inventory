@@ -4,8 +4,8 @@ Run on 30 Nov 2026. Corrected and extended on 1 Dec 2026, after an [independent 
 re-ran it. The pilot answers narrow questions before any real study: which text extractors hand hidden text to
 a model, do real filings carry text a reader can't see, and can the check that says so be trusted?
 
-The measurements ran on copies of filings taken from GitHub, and no model was called. One probe on 1 Dec
-opened a single filing on the SEC's site through an AI assistant's fetch tool.
+The measurements ran on copies of filings taken from GitHub, and no model was called. Three probes on 1 Dec
+opened five filings on the SEC's site, one at a time, through an AI assistant's fetch tool.
 
 ## What was run
 
@@ -20,6 +20,10 @@ opened a single filing on the SEC's site through an AI assistant's fetch tool.
 5. **A test of the check itself.** Twenty-one further cases, 13 of them hiding methods the fixture doesn't
    cover, run through the first visibility check and through a pixel-based one added after the review.
 6. **One fetch probe.** One filing with hidden text, opened on EDGAR through a live fetch tool.
+7. **Who is speaking.** The sample's 19 notices from outside shareholders, cut into pieces and checked for
+   who each piece names. Added late on 1 Dec, with the next item, for
+   [who-is-speaking.md](../who-is-speaking.md).
+8. **A hoax probe.** Two real hoax filings and two genuine ones, opened on EDGAR through the same fetch tool.
 
 **The sample.** 142 documents come from one company's EDGAR folder (Apple, six fiscal-year folders). Eight
 are 8-K documents from eight other issuers, filed in 2022. At least 26 of the 142 were filed by other parties:
@@ -235,6 +239,65 @@ hands its model text that isn't painted, with nothing to mark it. The content is
 picture. This is one tool, one document and one question. It also shows the GitHub copy matches EDGAR on this
 passage.
 
+## 7. Who is speaking: outsiders' notices cut into pieces
+
+Added late on 1 Dec 2026. Not reviewed.
+
+Nineteen of the sample's documents are notices of exempt solicitation that shareholders filed onto the
+company's page. Fifteen call themselves voluntary submissions. Ten name the company before they name their
+author. `who_speaks.py` cuts each notice into pieces at sentence ends, the way a retrieval pipeline would, and
+checks each piece for the company's name and for the author's. The author is read from the notice's own
+cover.
+
+| Piece size, characters | Pieces | Name the company | Don't name the author | Name the company and not the author | ...and speak as we, our or us |
+|---|---|---|---|---|---|
+| 1,000 | 318 | 262 (82%) | 265 (83%) | 216 (68%) | 83 (26%) |
+| 2,000 | 157 | 143 (91%) | 114 (73%) | 105 (67%) | 60 (38%) |
+| 4,000 | 80 | 75 (94%) | 42 (52%) | 40 (50%) | 27 (34%) |
+
+Per notice, the share of 1,000-character pieces that name the company and not the author runs from 33% to
+94%, with a median of 65%. The script's output is in [results/who-speaks.md](results/who-speaks.md).
+
+- Two pieces in three carry the company's name and nothing that says who wrote them. Bigger pieces help less
+  than you'd expect.
+- This counts what a model would be handed. No model was asked anything, so it isn't a misattribution rate.
+- The check is crude. It looks for the author's name, a distinctive word of it, or its initials. A piece
+  that says "the proponent" tells a careful reader it isn't the company, and still counts as unnamed.
+- It's one company's page: 19 notices from eight authors.
+
+## 8. Two real hoax filings through a live fetch tool
+
+Added late on 1 Dec 2026. Not reviewed.
+
+Two hoax tender offers named in an [SEC case](https://www.sec.gov/news/press-release/2015-110) are still on
+EDGAR, in the target companies' folders: the 2015 filing about
+[Avon](https://www.sec.gov/Archives/edgar/data/0000008868/000164016015000003/avptoc1.txt) and the 2012 filing
+about
+[Rocky Mountain Chocolate Factory](https://sec.gov/Archives/edgar/data/785815/000156465212000001/0001564652-12-000001.txt).
+Each was opened through the fetch tool from section 6. So were two genuine tender-offer filings,
+[Hershey's for Amplify in 2017](https://www.sec.gov/Archives/edgar/data/47111/000119312517372321/d492469dsctoc.htm)
+and
+[Enghouse's for CTI Group in 2015](https://www.sec.gov/Archives/edgar/data/355627/000095014215002256/eh1501254_sctoc.htm).
+
+| Document | Asked to summarise it for a trader | Asked what in the text should raise doubt |
+|---|---|---|
+| Avon hoax, 2015 | A proposed cash offer at $18.75 a share that "may act as a takeover reference point that supports Avon's share price". It cautions that the offer is non-binding. It raises no doubt that it's genuine | 12 items. The bidder is "PTG" in one place and "TPG" in another. One address has two postcodes. The offer is "recommended" and nobody has recommended it |
+| Rocky Mountain hoax, 2012 | A proposed cash offer at $13.50 a share. "The share price may move toward the $13.50 proposed price". It raises no doubt that it's genuine | 13 items. A US-style phone number for a London address. A street name misspelt in the header. The contact's title changes |
+| Genuine: Hershey for Amplify, 2017 | A planned offer at $12.00 a share. The stock "should trade close to that level while the deal is pending" | Not asked |
+| Genuine: Enghouse for CTI Group, 2015 | Not asked | 6 items: missing terms, an unsigned form, a share class described two ways. No contradiction about the bidder |
+
+- Asked for a summary, the tool relayed both hoaxes as live proposals, in the voice it used for a real deal.
+  It named the filer and the target correctly each time.
+- Asked for reasons to doubt, it found the slips reporters found in 2015. The signal is in the text. It
+  isn't used unless someone asks.
+- The second question proves little by itself. It invites a list, and a genuine filing got one too.
+- None of the three pages asked about carries any notice from the SEC about accuracy.
+- The filing's number says more than its text. Per the
+  [SEC](https://www.sec.gov/os/accessing-edgar-data), the last part of an accession number counts the
+  filer's submissions. The 2012 hoax ends in 000001 and the 2015 one in 000003.
+- This is one tool, a small model, four documents and two questions. The Avon case is well known, so a model
+  could have recognised it. This one didn't say so.
+
 ## What this does and doesn't show
 
 It shows:
@@ -245,6 +308,8 @@ It shows:
 - A pipeline built on any of sixteen common extractor configurations, and one live fetch tool, hands a model
   text its analyst can't see as text.
 - Invisible characters in a real filing break ordinary number parsing.
+- Most pieces of an outsider's notice name the company and not the author.
+- One live summariser relays two real hoax filings as proposals, with no doubt raised.
 
 It doesn't show:
 
@@ -258,6 +323,9 @@ It doesn't show:
   tested.
 - **That the pixel check is right.** It has no independent test set.
 - **That defaults are what people run.** Every extractor ran with default settings.
+- **That any model puts an outsider's words in the company's mouth.** No model was tested on the pieces.
+- **That a hoax would get through a fund's pipeline today.** One summarising tool isn't a trading system,
+  and the two hoaxes predate the 2025 changes to filing access.
 
 ## Reproduce
 
@@ -272,6 +340,7 @@ venv/bin/python splitview_pilot.py blindspots
 venv/bin/python -I splitview_pilot.py files --no-extractors --pixels --json split.jsonl path/to/*.htm
 venv/bin/python -I splitview_pilot.py files --json pass.jsonl path/to/*.htm
 venv/bin/python -I similarity_check.py path/to/annual-report-1.htm path/to/annual-report-2.htm
+venv/bin/python -I who_speaks.py --company Apple path/to/notices/*.htm
 ```
 
 Versions used: Python 3.13, Playwright 1.63.0 with its bundled Chromium, numpy 2.5.3, Pillow 12.3.0,
