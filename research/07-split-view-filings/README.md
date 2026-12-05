@@ -3,7 +3,7 @@
 Status: preparation, 1 Dec 2026. A pilot has run, and an [independent critique](critique.md) has re-run it and
 attacked the plan. Its verdict: go with changes, as a gated first stage of about 40 hours. The study itself
 hasn't run. A later look at where this gets serious is in [who-is-speaking.md](who-is-speaking.md). It
-hasn't been reviewed.
+hasn't been reviewed. On 5 Dec its first test ran on three model sizes and came back clean.
 
 This folder prepares one study for one audience: a hedge fund that reads company filings by model. It comes
 out of a second pass over research topics in
@@ -80,6 +80,13 @@ about what's hidden. It's about who is speaking.
 None of this shows that a model misattributes or that a fund is exposed. It's a ten-hour question to settle,
 and it now sits in front of the plan as stage zero. The evidence, the limits and the rule changes that are
 closing part of this channel are in [who-is-speaking.md](who-is-speaking.md).
+
+**Tested on 5 Dec.** Three model sizes were given pieces of those notices and asked who was speaking. They
+kept outsiders and the company apart: one error in 114 notes, and none once each piece carried a line saying
+who filed it. Two made-up notices carrying instructions for AI readers were ignored all 12 times. So the
+third point above describes what a model is handed, not what it does with it. The fourth, the hoax, is the
+part still standing, and it rests on one small model and two filings. The bigger models haven't been tried
+on it.
 
 ## Why this is a hedge fund problem
 
@@ -239,8 +246,8 @@ findings failed its check.
 | One extractor wasn't run at its defaults | Re-run at defaults, with the same numbers | The script |
 | Smaller errors: ratios from rounded scores, an offset, a quote, a library called filing-specific | Each re-measured | Corrected where they appeared |
 
-Four things were added after the review and haven't been reviewed: the pixel check, the fetch probes,
-version 0.2 of the plan and the who-is-speaking track.
+Five things were added after the review and haven't been reviewed: the pixel check, the fetch probes,
+version 0.2 of the plan, the who-is-speaking track and the model tests of 5 Dec.
 
 ## What's in this folder
 

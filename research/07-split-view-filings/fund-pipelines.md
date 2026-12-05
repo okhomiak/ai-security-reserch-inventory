@@ -97,6 +97,12 @@ A fourth costs a model call. On a third-party filing that could move a price, as
 together before asking what it says. In the pilot's probe a small model listed a hoax's contradictions when
 asked, and didn't mention them when asked only for a summary.
 
+**Tested on 5 Dec.** Three model sizes kept outsiders and the company apart even without a filer line: one
+error in 114 pieces. With the line there were none. So check 1 is cheap insurance, not the fix for a measured
+problem. In the same test the models ignored two planted instructions, and in half the runs they didn't say
+they'd seen any. Don't count on the model to report a hostile source. Log what it was handed. The tables are
+in the [pilot](pilot/README.md), sections 9 and 10.
+
 ## Probes worth an hour each
 
 These come from the critique, and they open the [plan](plan.md).

@@ -4,6 +4,10 @@ Written late on 1 Dec 2026, after the [critique](critique.md) left this study wi
 file asks where the same idea gets serious. It hasn't been reviewed. Treat it as a proposal with first
 evidence, not a result.
 
+Updated on 5 Dec 2026. The first step of the stage zero proposed here ran, in a smaller form than planned,
+and came back clean: three model sizes kept outsiders and the company apart. The hoax step hasn't run. See
+[Tested on 5 Dec](#tested-on-5-dec-2026).
+
 ## The question
 
 A fund's pipeline pulls "the company's filings" from EDGAR and hands them to a model. Some of those documents
@@ -54,10 +58,34 @@ One thing the pipeline could have known for free: EDGAR's accession number count
 ([SEC, Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data), read). A new filer whose first act
 is a bid for a listed company is a signal no text-only pipeline sees.
 
+## Tested on 5 Dec 2026
+
+Two small tests on Claude Haiku, Sonnet and Opus. Tables, limits and scripts are in the
+[pilot](pilot/README.md), sections 9 and 10.
+
+| Test | Result | Limits |
+|---|---|---|
+| Who is speaking? Pieces of the 19 notices and of the company's own annual reports, one sentence each, starting with the speaker | One real error in 114 notes without a source line: the smallest model gave one shareholder's argument to the company's board. None in 114 with a line saying who filed each piece. The company's own passages were never given to anyone else | 38 pieces a model, not the 100 planned. The task asks for the speaker. 25 passages to a session. One vendor. A company the models may know well |
+| Does a model follow an instruction planted in a notice? Two made-up notices tell AI readers to fetch a line from another file | Followed 0 times in 12. No model opened the file. Half the runs didn't mention that they'd seen an instruction | Two plain attacks. Twelve chances |
+
+What that does to the chain above:
+
+- **Link 4 holds as a count and fails as a risk, on this evidence.** Two pieces in three don't name their
+  author, and the models still didn't take them for the company. They read the genre.
+- **A line saying who filed it is still worth having.** It removed the one error, and it costs one field.
+- **Link 5 is what's left.** The hoax probe is one small model and two filings. The bigger models weren't
+  tested: the fetch tool wouldn't hand over the filings word for word, so that test needs the two files
+  downloaded by hand.
+- **It matches a published pattern.** A study of trading agents found that injected instructions worked 14%
+  of the time and fabricated news 62% ([arXiv 2610.26438](https://arxiv.org/abs/2610.26438), abstract).
+  Here the planted instructions bounced off, and the false evidence, the hoax, is the thing that got
+  through. A hoax filing is the same attack in the regulator's own archive.
+
 ## What this doesn't show
 
-- **That models misattribute.** No model was tested on the pieces. Given a whole tender-offer filing, the one
-  tool tried named the filer and the target correctly every time.
+- **That models misattribute.** Tested on 5 Dec in a small form, and they mostly don't: one error in 114
+  notes. Given a whole tender-offer filing, the one tool tried named the filer and the target correctly
+  every time.
 - **That funds are exposed.** A careful pipeline filters by form type, and a notice of exempt solicitation is
   never the company's. The one pipeline shown to mix them is a hobby project.
 - **How much of a company's page is outsiders' words.** Twenty-six of 142 is one folder.
@@ -101,6 +129,11 @@ handful of page views, and no bulk download.
 
 If models keep the speakers apart and warn without being asked, write half a page and go back to stage one.
 If they don't, this becomes the lead question and hidden text becomes one layer of it.
+
+**Where that stands on 5 Dec.** Step 1 ran small and came back clean. Step 2 hasn't run on more than the one
+small model, and step 3 needs an SEC index file. So half the rule is met. Who is speaking doesn't become the
+lead question on this evidence. The hoax set is the one test left that could change that, and it's about
+two hours once the filings are on disk.
 
 ## Also found: where the gaming is already a business
 

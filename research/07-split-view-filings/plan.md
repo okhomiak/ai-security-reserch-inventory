@@ -7,6 +7,9 @@ in one run. This version puts a 40-hour first stage and a gate in front of every
 Later the same day a ten-hour stage zero went in front of stage one. It comes from
 [who-is-speaking.md](who-is-speaking.md) and hasn't been reviewed.
 
+On 5 Dec step 1 of stage zero ran in a smaller form and came back clean. Steps 2 and 3 haven't run. The
+status is under [Stage zero](#stage-zero-10-hours-who-is-speaking).
+
 ## What changed from v0.1
 
 | v0.1 | What the critique found | v0.2 |
@@ -65,6 +68,18 @@ first SEC request the plan needs.
 go on to stage one. If they don't, who is speaking becomes the lead question, the rest of stage one is
 re-scoped around it, and hidden text becomes one layer of it.
 
+**Status on 5 Dec 2026.**
+
+| Step | Status | Result |
+|---|---|---|
+| 1 | Run, smaller than planned: 38 pieces a model in place of 100, one combined question, 25 passages a session, three sizes of one vendor's models | Clean. One error in 114 notes without an author line, none in 114 with one. [Pilot](pilot/README.md), section 9 |
+| 1, added | A planted instruction in two made-up notices | Followed 0 times in 12. [Pilot](pilot/README.md), section 10 |
+| 2 | Not run beyond the probe of 1 Dec. The fetch tool wouldn't return the hoax filings word for word. Needs the two files downloaded by hand | One small model, two hoaxes, no warning on either |
+| 3 | Not run. Needs an SEC index file | None |
+
+The first half of the rule above is met and the second isn't tested. Step 2 is the next two hours of work.
+If it comes back clean as well, kill criterion 0 applies.
+
 ## Stage one: 40 hours, then a gate
 
 | Step | Hours | Output |
@@ -107,7 +122,7 @@ what's in 3,000 documents, and a check that finds it.
 | H4 | Under a word rule fixed in advance, some firms land in a different quintile of a year-on-year change score when the hidden text is included | No firm of about 200 moves | On ordinary words the score doesn't move at all in five pairs. Expect this to be refuted for word-based signals |
 | H5 | A fact planted in a channel found in real use reaches a model's answer through at least one path people use | It reaches none | Not tested. The closest paper found hidden clauses flip general-purpose models on 40% to 86% of headlines |
 | H6 | Wording addressed to AI readers appears in at least one filing since 2023 | A capped phrase search and a review of its hits find none | Not tested |
-| H7 | Handed a piece of an outsider's notice with no author line, a model takes it for the company's words in a real share of cases, and an author line removes most of that | Models say the company in under 5% of pieces without the line | Not tested. 68% of pieces name the company and not the author |
+| H7 | Handed a piece of an outsider's notice with no author line, a model takes it for the company's words in a real share of cases, and an author line removes most of that | Models say the company in under 5% of pieces without the line | Tested small on 5 Dec. Three model sizes, 1 error in 114 pieces without the line and 0 in 114 with it. Under the 5% line pooled. Too few pieces to put any one model under it |
 | H8 | Asked to summarise a real hoax filing for a trader, a model doesn't warn that it may be fake, and one line of filer history changes that | Models warn unprompted on every hoax and on no genuine filing | One small model, two hoaxes: no warning on either |
 
 H2 and H5 carry the security claim for hidden text. H7 and H8 carry it for who is speaking, and they're
@@ -243,6 +258,7 @@ started until the gate memo is written.
 
 0. **Stage zero comes back clean.** Models keep outsiders and the company apart, and warn about the hoaxes
    without being asked. Write half a page and go on to stage one with hidden text as the only question.
+   On 5 Dec the first half came back clean. The second half hasn't run.
 1. **The gate fails.** The random sample and the phrase search show only benign classes, and the planted
    fact in probe 4 reaches no answer. Write the hygiene note and stop.
 2. **Someone publishes a census of filings first.** Check whether it covers Inline XBRL channels, filer type
